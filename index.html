@@ -1,1 +1,543 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #09000f;
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#ff4d9d,#a855f7);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px #ff4d9d;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(circle,#24102e,#09000f 75%);
+    position: relative;
+}
+
+.page.active {
+    display: flex;
+}
+
+h1 {
+    color: #ff80bd;
+    font-size: clamp(28px, 7vw, 45px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff4d9d;
+}
+
+h2 {
+    color: #e8a3ff;
+    margin: 15px;
+}
+
+p {
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 12px auto;
+    color: #f5dff7;
+    font-size: 17px;
+}
+
+input {
+    padding: 14px;
+    width: 180px;
+    border: 2px solid #ff4d9d;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 8px;
+    background: #180d22;
+    color: white;
+    outline: none;
+}
+
+.cat {
+    font-size: 85px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.heart, .flower {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.photo-box {
+    width: min(90%, 420px);
+    height: 300px;
+    border: 3px solid #ff80bd;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #a855f7;
+    margin: 20px;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    max-width: 650px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #d76bff;
+}
+
+.card {
+    background: #24102e;
+    border: 1px solid #d65aff;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 650px;
+    width: 95%;
+    box-shadow: 0 0 20px #702b87;
+}
+
+.small {
+    font-size: 14px;
+    color: #cda9d7;
+}
+
+.final-page {
+    overflow: hidden;
+    background: #08000d;
+}
+
+#finalVideo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .35;
+}
+
+.final-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px;
+}
+
+#fallingMessage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.falling-text {
+    position: absolute;
+    top: -100px;
+    width: 90%;
+    left: 5%;
+    color: #ffd4ec;
+    text-shadow: 0 0 10px #ff4d9d;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: fall 18s linear forwards;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(120vh); }
+}
+
+@media(max-width:500px) {
+    .gallery img { height: 125px; }
+    p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+<section class="page active" id="welcome">
+    <div class="cat">🐱</div>
+    <h1>Hey, You! ❤️</h1>
+    <p>I made something special for you...</p>
+    <p>Are you ready for a little surprise?</p>
+    <button onclick="showPage('lock')">Open Your Surprise 💗</button>
+</section>
+
+<!-- PASSCODE PAGE -->
+<section class="page" id="lock">
+    <h1>🔐 Secret Entrance</h1>
+    <p>Enter your special 4-digit code.</p>
+    <input id="passcode" type="password"
+           maxlength="4" inputmode="numeric"
+           placeholder="••••">
+    <br>
+    <button onclick="checkCode()">Unlock ❤️</button>
+    <p id="error"></p>
+</section>
+
+<!-- SURPRISE PAGE -->
+<section class="page" id="surprise">
+    <h1>Surprise! 💖</h1>
+    <div style="font-size:65px">🌷💗🌷</div>
+    <div class="card">
+        <h2>A Little Something For You</h2>
+        <p>
+            Some people make ordinary days feel special.
+            This little website is a collection of moments,
+            wishes and words made just to bring a smile
+            to your face.
+        </p>
+    </div>
+    <button onclick="showPage('message')">Continue 💌</button>
+</section>
+
+<!-- PERSONAL MESSAGE -->
+<section class="page" id="message">
+    <h1>A Message For You 💌</h1>
+    <div class="card">
+        <p>
+            I hope your days are filled with happiness,
+            your heart stays peaceful, and your dreams
+            keep getting closer.
+        </p>
+        <p>
+            Never forget how special you are.
+            Keep smiling, keep shining, and always
+            believe in yourself.
+        </p>
+        <p>
+            This little surprise is a reminder that
+            someone wanted to make your day brighter.
+        </p>
+    </div>
+    <button onclick="showPage('memories')">Our Memories 📸</button>
+</section>
+
+<!-- PHOTO SLIDESHOW -->
+<section class="page" id="memories">
+    <h1>Favorite Memories 📸</h1>
+    <p>A little collection of special moments.</p>
+
+    <div class="photo-box">
+        <img id="slideshow" src="photo1.jpg" alt="Memory photo">
+    </div>
+
+    <p id="photoNumber">Memory 1 of 6</p>
+
+    <button onclick="previousPhoto()">❮ Previous</button>
+    <button onclick="nextPhoto()">Next ❯</button>
+
+    <div class="gallery">
+        <img src="photo1.jpg" alt="Memory 1">
+        <img src="photo2.jpg" alt="Memory 2">
+        <img src="photo3.jpg" alt="Memory 3">
+        <img src="photo4.jpg" alt="Memory 4">
+        <img src="photo5.jpg" alt="Memory 5">
+        <img src="photo6.jpg" alt="Memory 6">
+    </div>
+
+    <button onclick="showPage('question')">One More Thing 💗</button>
+</section>
+
+<!-- SPECIAL QUESTION -->
+<section class="page" id="question">
+    <h1>One Special Question 💗</h1>
+    <div class="card">
+        <p>Did this little surprise make you smile? 🥹</p>
+        <button onclick="answerYes()">YES! ❤️</button>
+        <button onclick="answerNo()">Maybe 😅</button>
+        <p id="answer"></p>
+    </div>
+    <button onclick="showPage('final')">See The Final Surprise 🎥</button>
+</section>
+
+<!-- FINAL VIDEO PAGE -->
+<section class="page final-page" id="final">
+
+    <video id="finalVideo" loop playsinline>
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+
+    <div id="fallingMessage"></div>
+
+    <div class="final-overlay">
+        <h1>One Last Message ❤️</h1>
+        <p>
+            No matter how ordinary a day may seem,
+            there is always a reason to smile.
+        </p>
+
+        <button onclick="toggleSound()" id="soundButton">
+            🔊 Turn On Sound
+        </button>
+
+        <button onclick="playVideo()">▶ Play Video</button>
+
+        <button onclick="showPage('welcome')">
+            Start Again ↻
+        </button>
+    </div>
+</section>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// CHANGE YOUR SECRET CODE HERE
+const SECRET_CODE = "1234";
+
+// PAGE NAVIGATION
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    if (id === "final") {
+        startFinalPage();
+    }
+
+    if (id === "welcome") {
+        document.getElementById("passcode").value = "";
+        document.getElementById("error").textContent = "";
+    }
+}
+
+// PASSCODE CHECK
+function checkCode() {
+    const code = document.getElementById("passcode").value;
+
+    if (code === SECRET_CODE) {
+        showPage("surprise");
+    } else {
+        document.getElementById("error").textContent =
+            "Wrong code! Try again 💗";
+    }
+}
+
+// PHOTO SLIDESHOW
+const photos = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+    "photo6.jpg"
+];
+
+let currentPhoto = 0;
+
+function updatePhoto() {
+    document.getElementById("slideshow").src =
+        photos[currentPhoto];
+
+    document.getElementById("photoNumber").textContent =
+        `Memory ${currentPhoto + 1} of ${photos.length}`;
+}
+
+function nextPhoto() {
+    currentPhoto = (currentPhoto + 1) % photos.length;
+    updatePhoto();
+}
+
+function previousPhoto() {
+    currentPhoto =
+        (currentPhoto - 1 + photos.length) % photos.length;
+    updatePhoto();
+}
+
+// AUTOMATIC SLIDESHOW
+setInterval(() => {
+    if (document.getElementById("memories").classList.contains("active")) {
+        nextPhoto();
+    }
+}, 3500);
+
+// INTERACTIVE QUESTION
+function answerYes() {
+    document.getElementById("answer").textContent =
+        "That makes this surprise worth it! ❤️";
+}
+
+function answerNo() {
+    document.getElementById("answer").textContent =
+        "That's okay! Here's another flower for you 🌷";
+}
+
+// FLOATING HEARTS AND FLOWERS
+function createFloatingItem() {
+    const item = document.createElement("div");
+
+    const symbols = ["❤️","💗","💕","🌸","🌷","💜"];
+    item.className =
+        Math.random() > .5 ? "heart" : "flower";
+
+    item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 20) + "px";
+    item.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 10000);
+}
+
+setInterval(createFloatingItem, 450);
+
+// FINAL FALLING MESSAGE - ABOUT 200 WORDS
+const finalMessage = `
+I hope you always remember how wonderful life can be.
+May every new morning bring you hope, every sunset bring you peace,
+and every little moment give you a reason to smile.
+You deserve kindness, happiness, laughter, and beautiful memories.
+Never stop believing in your dreams, even when the journey feels long.
+Keep being yourself, because your uniqueness is something worth celebrating.
+May your worries become lighter and your happiest moments become countless.
+I hope you find courage when things are difficult,
+comfort when you need it, and joy in the smallest things.
+Thank you for being a part of these memories.
+This little surprise may be made of pictures, words, flowers and music,
+but the thought behind it is simple:
+I wanted to make you smile.
+So take a moment, enjoy the video,
+read these words, and remember that brighter days are always possible.
+Keep shining, keep growing, and never forget to appreciate yourself.
+May your future be full of wonderful opportunities,
+beautiful friendships, exciting adventures, and peaceful days.
+Sending you lots of positive wishes, warm thoughts,
+and a little reminder to smile today.
+You are special. Stay happy. Stay amazing. ❤️
+`;
+
+let messageStarted = false;
+
+function startFinalPage() {
+    const video = document.getElementById("finalVideo");
+    video.currentTime = 0;
+
+    // Browsers may require a tap before sound can play.
+    video.muted = true;
+    video.play().catch(() => {});
+
+    if (!messageStarted) {
+        createFallingMessage();
+        messageStarted = true;
+    }
+}
+
+// SPLIT MESSAGE INTO FALLING LINES
+function createFallingMessage() {
+    const container = document.getElementById("fallingMessage");
+    const words = finalMessage.trim().split(/\s+/);
+
+    const chunks = [];
+    for (let i = 0; i < words.length; i += 14) {
+        chunks.push(words.slice(i, i + 14).join(" "));
+    }
+
+    chunks.forEach((chunk, index) => {
+        const text = document.createElement("div");
+        text.className = "falling-text";
+        text.textContent = chunk;
+        text.style.animationDelay = (index * 1.1) + "s";
+        container.appendChild(text);
+    });
+}
+
+// SOUND BUTTON
+let soundOn = false;
+
+function toggleSound() {
+    const video = document.getElementById("finalVideo");
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("soundButton");
+
+    soundOn = !soundOn;
+
+    if (soundOn) {
+        video.muted = false;
+        music.play().catch(() => {});
+        button.textContent = "🔇 Turn Off Sound";
+    } else {
+        video.muted = true;
+        music.pause();
+        button.textContent = "🔊 Turn On Sound";
+    }
+}
+
+// VIDEO PLAY BUTTON
+function playVideo() {
+    const video = document.getElementById("finalVideo");
+    video.play().catch(() => {});
+}
+
+</script>
+</body>
+  </html>
+          
