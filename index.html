@@ -1,543 +1,345 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website - User & Admin Panels</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #09000f;
-    color: white;
-    overflow-x: hidden;
-    text-align: center;
-}
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            line-height: 1.6;
+        }
 
-button {
-    border: none;
-    padding: 13px 25px;
-    margin: 10px;
-    border-radius: 30px;
-    background: linear-gradient(90deg,#ff4d9d,#a855f7);
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: .3s;
-}
+        /* Top Navigation Bar */
+        header {
+            background-color: #000000;
+            color: #ff2a85;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff2a85;
+        }
 
-button:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 20px #ff4d9d;
-}
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.page {
-    display: none;
-    min-height: 100vh;
-    padding: 35px 18px;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background: radial-gradient(circle,#24102e,#09000f 75%);
-    position: relative;
-}
+        nav a:hover {
+            color: #ff2a85;
+        }
 
-.page.active {
-    display: flex;
-}
+        /* Main Hero Banner */
+        main {
+            background: linear-gradient(135deg, #000000 40%, #ff2a85 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
 
-h1 {
-    color: #ff80bd;
-    font-size: clamp(28px, 7vw, 45px);
-    margin-bottom: 20px;
-    text-shadow: 0 0 15px #ff4d9d;
-}
+        main h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
 
-h2 {
-    color: #e8a3ff;
-    margin: 15px;
-}
+        main p {
+            font-size: 1.1rem;
+            color: #fce7f3;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
 
-p {
-    line-height: 1.8;
-    max-width: 650px;
-    margin: 12px auto;
-    color: #f5dff7;
-    font-size: 17px;
-}
+        /* Buttons */
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
 
-input {
-    padding: 14px;
-    width: 180px;
-    border: 2px solid #ff4d9d;
-    border-radius: 15px;
-    text-align: center;
-    font-size: 22px;
-    letter-spacing: 8px;
-    background: #180d22;
-    color: white;
-    outline: none;
-}
+        .btn {
+            background-color: #ff2a85;
+            color: #ffffff;
+            padding: 10px 22px;
+            border: 2px solid #ff2a85;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
 
-.cat {
-    font-size: 85px;
-    animation: bounce 1.5s infinite;
-}
+        .btn:hover {
+            background-color: #ff5ca1;
+        }
 
-@keyframes bounce {
-    50% { transform: translateY(-15px); }
-}
+        .btn-outline {
+            background-color: #000000;
+            color: #ff2a85;
+        }
 
-.heart, .flower {
-    position: fixed;
-    bottom: -40px;
-    pointer-events: none;
-    z-index: 10;
-    animation: floatUp 7s linear forwards;
-}
+        .btn-outline:hover {
+            background-color: #1a1a1a;
+        }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-115vh) rotate(360deg);
-        opacity: 0;
-    }
-}
+        /* Panels Container */
+        .panels-section {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
 
-.photo-box {
-    width: min(90%, 420px);
-    height: 300px;
-    border: 3px solid #ff80bd;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 0 25px #a855f7;
-    margin: 20px;
-}
+        .panel-box {
+            background-color: #141414;
+            border: 2px solid #ff2a85;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.15);
+        }
 
-.photo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2e2e2e;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-    max-width: 650px;
-    width: 100%;
-    margin: 20px auto;
-}
+        .panel-header h3 {
+            color: #ff2a85;
+            font-size: 1.6rem;
+        }
 
-.gallery img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 15px;
-    border: 2px solid #d76bff;
-}
+        .badge {
+            background-color: #ff2a85;
+            color: #000000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
 
-.card {
-    background: #24102e;
-    border: 1px solid #d65aff;
-    border-radius: 20px;
-    padding: 25px;
-    max-width: 650px;
-    width: 95%;
-    box-shadow: 0 0 20px #702b87;
-}
+        /* PIN Lock Box */
+        .pin-lock-box {
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #000000;
+            border: 2px solid #ff2a85;
+            border-radius: 10px;
+            padding: 35px 25px;
+        }
 
-.small {
-    font-size: 14px;
-    color: #cda9d7;
-}
+        .pin-lock-box h3 {
+            color: #ff2a85;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
 
-.final-page {
-    overflow: hidden;
-    background: #08000d;
-}
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border: 1px solid #ff2a85;
+            background-color: #141414;
+            color: #ffffff;
+            font-size: 1rem;
+            text-align: center;
+        }
 
-#finalVideo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: .35;
-}
+        .hint-text {
+            color: #f472b6;
+            font-size: 0.95rem;
+            margin-top: 12px;
+            font-style: italic;
+        }
 
-.final-overlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 25px;
-}
+        .error-text {
+            color: #ef4444;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
 
-#fallingMessage {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 3;
-}
+        /* Custom Picture Display */
+        .custom-pic-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff2a85;
+            margin-bottom: 15px;
+            background-color: #1f1f1f;
+        }
 
-.falling-text {
-    position: absolute;
-    top: -100px;
-    width: 90%;
-    left: 5%;
-    color: #ffd4ec;
-    text-shadow: 0 0 10px #ff4d9d;
-    font-size: 14px;
-    line-height: 1.6;
-    animation: fall 18s linear forwards;
-}
+        /* Grid Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
 
-@keyframes fall {
-    from { transform: translateY(-100px); }
-    to { transform: translateY(120vh); }
-}
+        .card {
+            background-color: #000000;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 8px;
+        }
 
-@media(max-width:500px) {
-    .gallery img { height: 125px; }
-    p { font-size: 15px; }
-}
-</style>
+        .card h4 {
+            color: #f472b6;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        /* Admin Controls Form */
+        .admin-input {
+            width: 100%;
+            padding: 8px 10px;
+            margin: 8px 0 12px 0;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #141414;
+            color: #ffffff;
+        }
+
+        /* Admin Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #000000;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #262626;
+        }
+
+        th {
+            color: #ff2a85;
+            background-color: #1a1a1a;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000000;
+            color: #f472b6;
+            border-top: 1px solid #262626;
+            margin-top: 60px;
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- WELCOME PAGE -->
-<section class="page active" id="welcome">
-    <div class="cat">🐱</div>
-    <h1>Hey, You! ❤️</h1>
-    <p>I made something special for you...</p>
-    <p>Are you ready for a little surprise?</p>
-    <button onclick="showPage('lock')">Open Your Surprise 💗</button>
-</section>
+    <!-- Navigation Bar -->
+    <header>
+        <h1>My Website</h1>
+        <nav>
+            <a onclick="showPanel('user')">User Panel</a>
+            <a onclick="showPanel('admin')">Admin Panel</a>
+        </nav>
+    </header>
 
-<!-- PASSCODE PAGE -->
-<section class="page" id="lock">
-    <h1>🔐 Secret Entrance</h1>
-    <p>Enter your special 4-digit code.</p>
-    <input id="passcode" type="password"
-           maxlength="4" inputmode="numeric"
-           placeholder="••••">
-    <br>
-    <button onclick="checkCode()">Unlock ❤️</button>
-    <p id="error"></p>
-</section>
+    <!-- Main Hero Banner -->
+    <main>
+        <h2>Welcome to My Website</h2>
+        <p>Switch between the User Dashboard and the PIN-Protected Admin Control Panel.</p>
+        
+        <div class="tab-buttons">
+            <button class="btn" onclick="showPanel('user')">Open User Panel</button>
+            <button class="btn btn-outline" onclick="showPanel('admin')">Open Admin Panel</button>
+        </div>
+    </main>
 
-<!-- SURPRISE PAGE -->
-<section class="page" id="surprise">
-    <h1>Surprise! 💖</h1>
-    <div style="font-size:65px">🌷💗🌷</div>
-    <div class="card">
-        <h2>A Little Something For You</h2>
-        <p>
-            Some people make ordinary days feel special.
-            This little website is a collection of moments,
-            wishes and words made just to bring a smile
-            to your face.
-        </p>
-    </div>
-    <button onclick="showPage('message')">Continue 💌</button>
-</section>
+    <!-- PANELS SECTION -->
+    <section class="panels-section">
 
-<!-- PERSONAL MESSAGE -->
-<section class="page" id="message">
-    <h1>A Message For You 💌</h1>
-    <div class="card">
-        <p>
-            I hope your days are filled with happiness,
-            your heart stays peaceful, and your dreams
-            keep getting closer.
-        </p>
-        <p>
-            Never forget how special you are.
-            Keep smiling, keep shining, and always
-            believe in yourself.
-        </p>
-        <p>
-            This little surprise is a reminder that
-            someone wanted to make your day brighter.
-        </p>
-    </div>
-    <button onclick="showPage('memories')">Our Memories 📸</button>
-</section>
+        <!-- 1. USER PANEL -->
+        <div id="user-panel" class="panel-box">
+            <div class="panel-header">
+                <h3>User Panel</h3>
+                <span class="badge">Member View</span>
+            </div>
 
-<!-- PHOTO SLIDESHOW -->
-<section class="page" id="memories">
-    <h1>Favorite Memories 📸</h1>
-    <p>A little collection of special moments.</p>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <img id="user-display-pic" class="custom-pic-preview" src="https://placeholder.com" alt="Site Picture">
+                <p style="color: #f472b6; font-weight: bold;">Featured Site Photo</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>My Profile</h4>
+                    <p>Username: <strong>Guest_User</strong><br>Status: Active Member</p>
+                </div>
+                <div class="card">
+                    <h4>My Activity</h4>
+                    <p>You have <strong>2 active items</strong> and 0 pending messages.</p>
+                </div>
+                <div class="card">
+                    <h4>Account Settings</h4>
+                    <p>View your notifications and profile details.</p>
+                </div>
+            </div>
+        </div>
 
-    <div class="photo-box">
-        <img id="slideshow" src="photo1.jpg" alt="Memory photo">
-    </div>
+        <!-- 2. ADMIN PIN LOCK SCREEN -->
+        <div id="pin-lock-panel" class="pin-lock-box hidden">
+            <h3>Admin Access Locked</h3>
+            <p style="color: #cccccc; font-size: 0.95rem;">Enter the Admin PIN to unlock the control panel.</p>
+            
+            <input type="password" id="pin-input" class="input-field" placeholder="Enter PIN (Default: 1234)" maxlength="10">
+            
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+                <button class="btn" onclick="unlockAdmin()">Unlock</button>
+                <button class="btn btn-outline" onclick="toggleHint()">Show Hint</button>
+            </div>
 
-    <p id="photoNumber">Memory 1 of 6</p>
+            <p id="pin-error" class="error-text hidden">Incorrect PIN! Try again.</p>
+            <p id="pin-hint-display" class="hint-text hidden"></p>
+        </div>
 
-    <button onclick="previousPhoto()">❮ Previous</button>
-    <button onclick="nextPhoto()">Next ❯</button>
+        <!-- 3. ADMIN PANEL (UNLOCKED) -->
+        <div id="admin-panel" class="panel-box hidden">
+            <div class="panel-header">
+                <h3>Admin Control Panel</h3>
+                <div>
+                    <span class="badge" style="margin-right: 10px;">Unlocked</span>
+                    <button class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem;" onclick="lockAdmin()">Lock Panel</button>
+                </div>
+            </div>
 
-    <div class="gallery">
-        <img src="photo1.jpg" alt="Memory 1">
-        <img src="photo2.jpg" alt="Memory 2">
-        <img src="photo3.jpg" alt="Memory 3">
-        <img src="photo4.jpg" alt="Memory 4">
-        <img src="photo5.jpg" alt="Memory 5">
-        <img src="photo6.jpg" alt="Memory 6">
-    </div>
-
-    <button onclick="showPage('question')">One More Thing 💗</button>
-</section>
-
-<!-- SPECIAL QUESTION -->
-<section class="page" id="question">
-    <h1>One Special Question 💗</h1>
-    <div class="card">
-        <p>Did this little surprise make you smile? 🥹</p>
-        <button onclick="answerYes()">YES! ❤️</button>
-        <button onclick="answerNo()">Maybe 😅</button>
-        <p id="answer"></p>
-    </div>
-    <button onclick="showPage('final')">See The Final Surprise 🎥</button>
-</section>
-
-<!-- FINAL VIDEO PAGE -->
-<section class="page final-page" id="final">
-
-    <video id="finalVideo" loop playsinline>
-        <source src="video.mp4" type="video/mp4">
-        Your browser does not support video.
-    </video>
-
-    <div id="fallingMessage"></div>
-
-    <div class="final-overlay">
-        <h1>One Last Message ❤️</h1>
-        <p>
-            No matter how ordinary a day may seem,
-            there is always a reason to smile.
-        </p>
-
-        <button onclick="toggleSound()" id="soundButton">
-            🔊 Turn On Sound
-        </button>
-
-        <button onclick="playVideo()">▶ Play Video</button>
-
-        <button onclick="showPage('welcome')">
-            Start Again ↻
-        </button>
-    </div>
-</section>
-
-<!-- OPTIONAL BACKGROUND MUSIC -->
-<audio id="backgroundMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-
-// CHANGE YOUR SECRET CODE HERE
-const SECRET_CODE = "1234";
-
-// PAGE NAVIGATION
-function showPage(id) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-
-    if (id === "final") {
-        startFinalPage();
-    }
-
-    if (id === "welcome") {
-        document.getElementById("passcode").value = "";
-        document.getElementById("error").textContent = "";
-    }
-}
-
-// PASSCODE CHECK
-function checkCode() {
-    const code = document.getElementById("passcode").value;
-
-    if (code === SECRET_CODE) {
-        showPage("surprise");
-    } else {
-        document.getElementById("error").textContent =
-            "Wrong code! Try again 💗";
-    }
-}
-
-// PHOTO SLIDESHOW
-const photos = [
-    "photo1.jpg",
-    "photo2.jpg",
-    "photo3.jpg",
-    "photo4.jpg",
-    "photo5.jpg",
-    "photo6.jpg"
-];
-
-let currentPhoto = 0;
-
-function updatePhoto() {
-    document.getElementById("slideshow").src =
-        photos[currentPhoto];
-
-    document.getElementById("photoNumber").textContent =
-        `Memory ${currentPhoto + 1} of ${photos.length}`;
-}
-
-function nextPhoto() {
-    currentPhoto = (currentPhoto + 1) % photos.length;
-    updatePhoto();
-}
-
-function previousPhoto() {
-    currentPhoto =
-        (currentPhoto - 1 + photos.length) % photos.length;
-    updatePhoto();
-}
-
-// AUTOMATIC SLIDESHOW
-setInterval(() => {
-    if (document.getElementById("memories").classList.contains("active")) {
-        nextPhoto();
-    }
-}, 3500);
-
-// INTERACTIVE QUESTION
-function answerYes() {
-    document.getElementById("answer").textContent =
-        "That makes this surprise worth it! ❤️";
-}
-
-function answerNo() {
-    document.getElementById("answer").textContent =
-        "That's okay! Here's another flower for you 🌷";
-}
-
-// FLOATING HEARTS AND FLOWERS
-function createFloatingItem() {
-    const item = document.createElement("div");
-
-    const symbols = ["❤️","💗","💕","🌸","🌷","💜"];
-    item.className =
-        Math.random() > .5 ? "heart" : "flower";
-
-    item.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
-
-    item.style.left = Math.random() * 100 + "vw";
-    item.style.fontSize = (15 + Math.random() * 20) + "px";
-    item.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(item);
-
-    setTimeout(() => item.remove(), 10000);
-}
-
-setInterval(createFloatingItem, 450);
-
-// FINAL FALLING MESSAGE - ABOUT 200 WORDS
-const finalMessage = `
-I hope you always remember how wonderful life can be.
-May every new morning bring you hope, every sunset bring you peace,
-and every little moment give you a reason to smile.
-You deserve kindness, happiness, laughter, and beautiful memories.
-Never stop believing in your dreams, even when the journey feels long.
-Keep being yourself, because your uniqueness is something worth celebrating.
-May your worries become lighter and your happiest moments become countless.
-I hope you find courage when things are difficult,
-comfort when you need it, and joy in the smallest things.
-Thank you for being a part of these memories.
-This little surprise may be made of pictures, words, flowers and music,
-but the thought behind it is simple:
-I wanted to make you smile.
-So take a moment, enjoy the video,
-read these words, and remember that brighter days are always possible.
-Keep shining, keep growing, and never forget to appreciate yourself.
-May your future be full of wonderful opportunities,
-beautiful friendships, exciting adventures, and peaceful days.
-Sending you lots of positive wishes, warm thoughts,
-and a little reminder to smile today.
-You are special. Stay happy. Stay amazing. ❤️
-`;
-
-let messageStarted = false;
-
-function startFinalPage() {
-    const video = document.getElementById("finalVideo");
-    video.currentTime = 0;
-
-    // Browsers may require a tap before sound can play.
-    video.muted = true;
-    video.play().catch(() => {});
-
-    if (!messageStarted) {
-        createFallingMessage();
-        messageStarted = true;
-    }
-}
-
-// SPLIT MESSAGE INTO FALLING LINES
-function createFallingMessage() {
-    const container = document.getElementById("fallingMessage");
-    const words = finalMessage.trim().split(/\s+/);
-
-    const chunks = [];
-    for (let i = 0; i < words.length; i += 14) {
-        chunks.push(words.slice(i, i + 14).join(" "));
-    }
-
-    chunks.forEach((chunk, index) => {
-        const text = document.createElement("div");
-        text.className = "falling-text";
-        text.textContent = chunk;
-        text.style.animationDelay = (index * 1.1) + "s";
-        container.appendChild(text);
-    });
-}
-
-// SOUND BUTTON
-let soundOn = false;
-
-function toggleSound() {
-    const video = document.getElementById("finalVideo");
-    const music = document.getElementById("backgroundMusic");
-    const button = document.getElementById("soundButton");
-
-    soundOn = !soundOn;
-
-    if (soundOn) {
-        video.muted = false;
-        music.play().catch(() => {});
-        button.textContent = "🔇 Turn Off Sound";
-    } else {
-        video.muted = true;
-        music.pause();
-        button.textContent = "🔊 Turn On Sound";
-    }
-}
-
-// VIDEO PLAY BUTTON
-function playVideo() {
-    const video = document.getElementById("finalVideo");
-    video.play().catch(() => {});
-}
-
-</script>
-</body>
-  </html>
-          
+            <!-- Admin Customization Tools -->
+            <div class="card-grid">
+                <!-- Customize Picture Card -->
+                <div class="card">
+                    <h4>Customize Site Picture</h4>
+                    <img id="admin-display-pic" class="custom-pic-preview" style="width: 80px; height: 80px;" src="https://placeholder.com" alt="Admin Preview">
+                    <p style="font-size: 0.85rem; margin-bottom: 8px;">Choose an image from your device:</p>
+                    
